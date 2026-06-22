@@ -9,10 +9,18 @@ const router = express.Router()
 
 //Routes
 router.get('', (req, res) => {
-    res.send("Hello World")
+    const locals = {
+        title: "NodeJs Blog",
+        description: "Simple Blog created with Nodejs, Express & Mongo"
+    }
+
+
+    res.render('index', { locals })
 
 });
 
-
-
-module.exports 
+router.get('/about', (req, res) => {
+    res.render('about')
+}
+)
+module.exports = router;
